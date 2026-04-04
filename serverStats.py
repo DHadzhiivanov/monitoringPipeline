@@ -3,10 +3,6 @@ from datetime import datetime, timezone
 import json
 import psutil
 
-os.name
-os.getlogin
-os.getcwd
-
 
 def bytes_to_gb(bytes_value):
     gb = bytes_value / (1024 ** 3)
@@ -34,9 +30,7 @@ def collect_metrics():
 
     timestamp = datetime.now(timezone.utc).strftime("%Y/%m/%d, %H:%M:%S")
     cpu_percent = psutil.cpu_percent(interval=1)
-    ram_total = psutil.virtual_memory().total
-    ram_used = psutil.virtual_memory().used
-    ram_percent = psutil.virtual_memory().percent
+    ram = psutil.virtual_memory()
     disk_path = 'C:\\' if os.name == 'nt' else '/'
     disk = psutil.disk_usage(disk_path)
     boot_timestamp = psutil.boot_time()
@@ -48,11 +42,11 @@ def collect_metrics():
         "hostname": hostname,
         "timestamp": timestamp,
         "cpu_percent": cpu_percent,
-        "ram_total_gb": bytes_to_gb(ram_total),
-        "ram_total_mb": bytes_to_mb(ram_total),
-        "ram_used_gb": bytes_to_gb(ram_used),
-        "ram_used_mb": bytes_to_mb(ram_used),
-        "ram_percent": ram_percent,
+        "ram_total_gb": bytes_to_gb(ram.total),
+        "ram_total_mb": bytes_to_mb(ram.total),
+        "ram_used_gb": bytes_to_gb(ram.used),
+        "ram_used_mb": bytes_to_mb(ram.used),
+        "ram_percent": ram.percent,
         "disk_total_gb": bytes_to_gb(disk.total),
         "disk_total_mb": bytes_to_mb(disk.total),
         "disk_used_gb": bytes_to_gb(disk.used),
