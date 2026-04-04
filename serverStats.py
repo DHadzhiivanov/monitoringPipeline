@@ -1,7 +1,29 @@
 import os
-import datetime
+from datetime import datetime, timezone
 import json
 import psutil
+
+os.name
+os.getlogin
+os.getcwd
+
+
+def bytes_to_gb(bytes_value):
+    bytes_value = psutil.virtual_memory().total
+    kb = bytes_value / 1024
+    mb = bytes_value / (1024 ** 2)
+    gb = bytes_value / (1024 ** 3)
+
+    print(f"RAM: {round(gb, 2)}GB | {round(mb, 2)}")
+
+
+def collect_metrics():
+    if os.name == 'nt':
+        hostname = os.environ['COMPUTERNAME']
+    else:
+        hostname = os.uname().nodename
+
+    timestamp = datetime.now(timezone.utc).strftime("%Y/%M/%D, %H:%M:%S")
 
 
 class Server:
