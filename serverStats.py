@@ -9,12 +9,13 @@ os.getcwd
 
 
 def bytes_to_gb(bytes_value):
-    bytes_value = psutil.virtual_memory().total
-    kb = bytes_value / 1024
-    mb = bytes_value / (1024 ** 2)
     gb = bytes_value / (1024 ** 3)
+    return round(gb, 2)
 
-    print(f"RAM: {round(gb, 2)}GB | {round(mb, 2)}")
+
+def bytes_to_mb(bytes_value):
+    mb = bytes_value / (1024 ** 2)
+    return round(mb, 2)
 
 
 def collect_metrics():
@@ -24,6 +25,31 @@ def collect_metrics():
         hostname = os.uname().nodename
 
     timestamp = datetime.now(timezone.utc).strftime("%Y/%M/%D, %H:%M:%S")
+    cpu_percent = psutil.cpu_percent(interval=1)
+    ram_total = psutil.virtual_memory().total
+    ram_used = psutil.virtual_memory().used
+    ram_percent = psutil.virtual_memory().percent
+    disk_path = 'C:\\' if os.name == 'nt' else '/'
+    disk = psutil.disk_usage(disk_path)
+    boot_timestamp = psutil.boot_time()
+    boot_time = datetime.fromtimestamp(boot_timestamp, timezone.utc)
+    uptime = datetime.now(timezone.utc) - boot_time
+    uptime_hours = round(uptime.total_seconds() / 3600, 1)
+
+    return {
+        "hostname": hostname,
+        "timestamp": timestamp,
+        "cpu_percent": cpu_percent,
+        "ram_total_gb": bytes_to_gb(ram_total),
+        "ram_total_mb": bytes_to_mb(ram_total),
+        "ram_used_gb": bytes_to_gb(ram_used),
+        "ram_used_mb": bytes_to_mb(ram_used),
+        "ram_percent": ram_percent,
+        "disk_total_gb": bytes_to_gb(disk.total),
+        "disk_total_mb": bytes_to_mb(disk.total),
+        "disk_percent": disk.percent,
+        "uptime_hours": uptime_hours
+    }
 
 
 class Server:
