@@ -2,6 +2,8 @@ import os
 from datetime import datetime, timezone
 import json
 import psutil
+import time
+import sys
 
 
 def bytes_to_gb(bytes_value):
@@ -77,5 +79,26 @@ def display_metrics(metrics):
     print(f"{'='*45}\n")
 
 
-metrics = collect_metrics()
-display_metrics(metrics)
+REFRESH_INTERVAL = float(os.environ.get("REFRESH_INTERVAL", "0"))  # seconds
+
+
+def run_loop(refresh_interval=REFRESH_INTERVAL):
+    # initialize cpu_percent sensor (first call establishes baseline)
+    psutil.cpu_percent(interval=None)
+    try:
+        while True:
+            metrics = collect_metrics()
+            # clear terminal
+            if os.name == 'nt':
+                os.system('cls')
+            else:
+                os.system('clear')
+            display_metrics(metrics)
+            time.sleep(refresh_interval)
+    except KeyboardInterrupt:
+        print("\nExiting.")
+        sys.exit(0)
+
+
+if __name__ == '__main__':
+    run_loop()
