@@ -1,12 +1,12 @@
 class Server:
-    def __init__(self, hostname, cpu, ramTotal, ramUsed):
+    def __init__(self, hostname, cpu, ram_total, ram_used):
         self.hostname = hostname
         self.cpu = cpu
-        self.ramTotal = ramTotal
-        self.ramUsed = ramUsed
+        self.ramTotal = ram_total
+        self.ramUsed = ram_used
 
 
-def cpuAlert(servers):
+def check_status(servers):
     for server in servers:
         if server.cpu >= 90:
             status = "ALERT: CPU is critical!"
@@ -16,15 +16,15 @@ def cpuAlert(servers):
             status = "OK: CPU is normal"
 
         print(
-            f"Checking server: {server.hostname} \n [{status}] | CPU: {server.cpu}% | RAM: {server.ramUsed}/{server.ramTotal}GB"
+            f"Checking server: {server.hostname} \n [{status}] | CPU: {server.cpu}% | RAM: {server.ram_used}/{server.ram_total}GB"
         )
 
 
 servers = [
-    Server("fileServer", 31.5, 16, 5),
+    Server("webServer", 31.5, 16, 5),
     Server("fileServer", 79.9, 8, 3),
     Server("addc01", 16.6, 8, 2),
     Server("dns01", 92.1, 8, 2),
 ]
 
-cpuAlert(servers)
+check_status(servers)
