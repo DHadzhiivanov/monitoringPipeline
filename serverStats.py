@@ -38,7 +38,7 @@ def check_status(servers):
         print(f"  CPU  [{cpu_status}] | {server.cpu}%")
         print(
             f"  RAM  [{ram_status}] | {server.ram_used}/{server.ram_total}GB ({server.ram_percent}%) | FREE ({server.ram_percent_free}%)")
-        print()
+        print("---")
 
 
 servers = [
