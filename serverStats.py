@@ -3,8 +3,6 @@ import datetime
 import json
 import psutil
 
-# Testing this new branch
-
 
 class Server:
     def __init__(self, hostname, cpu, ram_total, ram_used):
@@ -57,5 +55,3 @@ servers = [
 ]
 
 check_status(servers)
-
-# adding new feature testing
