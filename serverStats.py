@@ -31,7 +31,7 @@ def collect_metrics():
         hostname = os.uname().nodename
 
     timestamp = datetime.now(timezone.utc).strftime("%Y/%m/%d, %H:%M:%S")
-    cpu_percent = psutil.cpu_percent(interval=1)
+    cpu_percent = psutil.cpu_percent()
     ram = psutil.virtual_memory()
     disk_path = 'C:\\' if os.name == 'nt' else '/'
     disk = psutil.disk_usage(disk_path)
@@ -79,16 +79,14 @@ def display_metrics(metrics):
     print(f"{'='*45}\n")
 
 
-REFRESH_INTERVAL = float(os.environ.get("REFRESH_INTERVAL", "0"))  # seconds
+REFRESH_INTERVAL = float(os.environ.get("REFRESH_INTERVAL", "2"))
 
 
 def run_loop(refresh_interval=REFRESH_INTERVAL):
-    # initialize cpu_percent sensor (first call establishes baseline)
-    psutil.cpu_percent(interval=None)
+    #    psutil.cpu_percent(interval=None)
     try:
         while True:
             metrics = collect_metrics()
-            # clear terminal
             if os.name == 'nt':
                 os.system('cls')
             else:
