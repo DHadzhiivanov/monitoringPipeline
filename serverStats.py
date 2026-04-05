@@ -5,7 +5,7 @@ import psutil
 import time
 import sys
 
-
+'''
 def bytes_to_gb(bytes_value):
     gb = bytes_value / (1024 ** 3)
     return round(gb, 2)
@@ -83,7 +83,6 @@ REFRESH_INTERVAL = float(os.environ.get("REFRESH_INTERVAL", "2"))
 
 
 def run_loop(refresh_interval=REFRESH_INTERVAL):
-    #    psutil.cpu_percent(interval=None)
     try:
         while True:
             metrics = collect_metrics()
@@ -100,3 +99,15 @@ def run_loop(refresh_interval=REFRESH_INTERVAL):
 
 if __name__ == '__main__':
     run_loop()
+'''
+
+log_dir = os.path.join("var", "log")
+log_file = os.path.join(log_dir, "syslog")
+print(
+    os.path.exists("/var/log/syslog"),
+    os.path.isfile("/var/log/syslog"),
+    os.path.isdir("/var/log"),
+    os.path.getsize("/var/log/syslog"),
+    os.path.basename("/var/log/syslog"),
+    os.path.dirname("/var/log/syslog")
+)
