@@ -128,7 +128,7 @@ with os.scandir("/var/log") as entries:
         print("Size: ", entry.stat().st_size)
         print()
 
-for root, dirs, files in os.walk("/home/devinsu/Desktop"):
+for root, dirs, files in os.walk("/var/log"):
     for filename in files:
         full_path = os.path.join(root, filename)
-        print(full_path, "echo | grep gitWorkshop")
+        print(full_path)
