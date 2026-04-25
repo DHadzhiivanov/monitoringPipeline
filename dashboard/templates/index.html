@@ -1,22 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>System Monitor Dashboard</title>
+    <meta http-equiv="refresh" content="3">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .metric {
+            padding: 10px;
+            margin: 10px 0;
+            background: #f9f9f9;
+            border-left: 4px solid #007bff;
+        }
+
+        .error {
+            color: red;
+            padding: 20px;
+            background: #ffe6e6;
+            border-radius: 4px;
+        }
+    </style>
 </head>
 
 <body>
-    <header>
-        <h1>Dashboard</h1>
-    </header>
-    <main>
-        <p>This is the main body of the dashboard</p>
-    </main>
-    <footer>
-        <p>Prolly wont need a footer.</p>
-    </footer>
+    <div class="container">
+        <h1>System Metrics Dashboard</h1>
+
+        {% if metrics %}
+        <div class="metric">
+            <strong>Hostname:</strong> {{ metrics.hostname }}
+        </div>
+        <div class="metric">
+            <strong>Timestamp:</strong> {{ metrics.timestamp }}
+        </div>
+        <div class="metric">
+            <strong>CPU Usage:</strong> {{ metrics.cpu_percent }}%
+        </div>
+        <div class="metric">
+            <strong>RAM Usage:</strong> {{ metrics.ram_percent }}%
+            ({{ metrics.ram_used_gb }} GB / {{ metrics.ram_total_gb }} GB)
+        </div>
+        <div class="metric">
+            <strong>Disk Usage:</strong> {{ metrics.disk_percent }}%
+            ({{ metrics.disk_used_gb }} GB / {{ metrics.disk_total_gb }} GB)
+        </div>
+        <div class="metric">
+            <strong>Uptime:</strong> {{ metrics.uptime_hours }} hours
+        </div>
+        {% else %}
+        <div class="error">
+            No metrics available. Make sure the API and monitoring app are running.
+        </div>
+        {% endif %}
+    </div>
 </body>
 
 </html>

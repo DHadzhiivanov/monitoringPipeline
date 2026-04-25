@@ -91,7 +91,7 @@ def run_loop(refresh_interval=REFRESH_INTERVAL):
             metrics = collect_metrics()
             response = requests.post(
 
-                "https://apiendpoint",
+                "http://localhost:5000/metrics",
                 json=metrics
             )
             print(response.status_code)
