@@ -4,8 +4,9 @@ import json
 import psutil
 import time
 import sys
+import requests
 
-'''
+
 def bytes_to_gb(bytes_value):
     gb = bytes_value / (1024 ** 3)
     return round(gb, 2)
@@ -58,6 +59,7 @@ def collect_metrics():
     }
 
 
+'''
 def display_metrics(metrics):
     print(f"\n{'='*45}")
     print(f"  Host     : {metrics['hostname']}")
@@ -77,6 +79,7 @@ def display_metrics(metrics):
     print(
         f"              : {metrics['disk_used_mb']} / {metrics['disk_total_mb']} MB")
     print(f"{'='*45}\n")
+'''
 
 
 REFRESH_INTERVAL = float(os.environ.get("REFRESH_INTERVAL", "2"))
@@ -86,11 +89,12 @@ def run_loop(refresh_interval=REFRESH_INTERVAL):
     try:
         while True:
             metrics = collect_metrics()
-            if os.name == 'nt':
-                os.system('cls')
-            else:
-                os.system('clear')
-            display_metrics(metrics)
+            response = requests.post(
+
+                "https://apiendpoint",
+                json=metrics
+            )
+            print(response.status_code)
             time.sleep(refresh_interval)
     except KeyboardInterrupt:
         print("\nExiting.")
@@ -113,12 +117,12 @@ print(
     os.path.dirname("/var/log/syslog")
 )
 
-'''
+
 with open(log_file, "r") as file:
     for line in file:
         print(line.strip())
-'''
 
+        
 
 with os.scandir("/var/log") as entries:
     for entry in entries:
@@ -132,3 +136,4 @@ for root, dirs, files in os.walk("/var/log"):
     for filename in files:
         full_path = os.path.join(root, filename)
         print(full_path)
+'''
