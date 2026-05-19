@@ -62,14 +62,18 @@ def collect_metrics():
 REFRESH_INTERVAL = float(os.environ.get("REFRESH_INTERVAL", "2"))
 
 
+API_URL = os.environ.get("API_URL", "http://localhost:5000/metrics")
+API_KEY = os.environ.get("API_KEY", "")
+
+
 def run_loop(refresh_interval=REFRESH_INTERVAL):
     try:
         while True:
             metrics = collect_metrics()
             response = requests.post(
-
-                "http://localhost:5000/metrics",
-                json=metrics
+                API_URL,
+                json=metrics,
+                headers={"X-API-Key": API_KEY}
             )
             print(response.status_code)
             time.sleep(refresh_interval)
