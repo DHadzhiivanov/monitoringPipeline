@@ -5,6 +5,10 @@ import psutil
 import time
 import sys
 import requests
+from dotenv import load_dotenv
+
+
+load_dotenv()
 
 
 def bytes_to_gb(bytes_value):
@@ -59,7 +63,7 @@ def collect_metrics():
     }
 
 
-REFRESH_INTERVAL = float(os.environ.get("REFRESH_INTERVAL", "2"))
+REFRESH_INTERVAL = float(os.environ.get("REFRESH_INTERVAL", "5"))
 
 
 API_URL = os.environ.get("API_URL", "http://localhost:5000/metrics")
