@@ -5,6 +5,10 @@ import psutil
 import time
 import sys
 import requests
+from dotenv import load_dotenv
+
+
+load_dotenv()
 
 
 def bytes_to_gb(bytes_value):
@@ -59,30 +63,11 @@ def collect_metrics():
     }
 
 
-'''
-def display_metrics(metrics):
-    print(f"\n{'='*45}")
-    print(f"  Host     : {metrics['hostname']}")
-    print(f"  Timestamp: {metrics['timestamp']}")
-    print(f"  Uptime   : {metrics['uptime_hours']} hours")
-    print(f"{'='*45}")
-    print(f"  CPU   [{get_status(metrics['cpu_percent'])}]")
-    print(f"        Usage : {metrics['cpu_percent']}%")
-    print(f"  RAM   [{get_status(metrics['ram_percent'])}]")
-    print(
-        f"        Used  : {metrics['ram_used_gb']} / {metrics['ram_total_gb']} GB ({metrics['ram_percent']}%)")
-    print(
-        f"              : {metrics['ram_used_mb']} / {metrics['ram_total_mb']} MB")
-    print(f"  DISK  [{get_status(metrics['disk_percent'])}]")
-    print(
-        f"        Used  : {metrics['disk_used_gb']} / {metrics['disk_total_gb']} GB ({metrics['disk_percent']}%)")
-    print(
-        f"              : {metrics['disk_used_mb']} / {metrics['disk_total_mb']} MB")
-    print(f"{'='*45}\n")
-'''
+REFRESH_INTERVAL = float(os.environ.get("REFRESH_INTERVAL", "5"))
 
 
-REFRESH_INTERVAL = float(os.environ.get("REFRESH_INTERVAL", "2"))
+API_URL = os.environ.get("API_URL", "http://localhost:5000/metrics")
+API_KEY = os.environ.get("API_KEY", "")
 
 
 def run_loop(refresh_interval=REFRESH_INTERVAL):
@@ -90,9 +75,9 @@ def run_loop(refresh_interval=REFRESH_INTERVAL):
         while True:
             metrics = collect_metrics()
             response = requests.post(
-
-                "http://localhost:5000/metrics",
-                json=metrics
+                API_URL,
+                json=metrics,
+                headers={"X-API-Key": API_KEY}
             )
             print(response.status_code)
             time.sleep(refresh_interval)
@@ -103,37 +88,3 @@ def run_loop(refresh_interval=REFRESH_INTERVAL):
 
 if __name__ == '__main__':
     run_loop()
-'''
-
-log_dir = os.path.join("/", "var", "log")
-log_file = os.path.join(log_dir, "syslog")
-
-print(
-    os.path.exists("/var/log/syslog"),
-    os.path.isfile("/var/log/syslog"),
-    os.path.isdir("/var/log"),
-    os.path.getsize("/var/log/syslog"),
-    os.path.basename("/var/log/syslog"),
-    os.path.dirname("/var/log/syslog")
-)
-
-
-with open(log_file, "r") as file:
-    for line in file:
-        print(line.strip())
-
-        
-
-with os.scandir("/var/log") as entries:
-    for entry in entries:
-        print("Name: ", entry.name)
-        print("Directory: ", entry.is_dir())
-        print("File: ", entry.is_file())
-        print("Size: ", entry.stat().st_size)
-        print()
-
-for root, dirs, files in os.walk("/var/log"):
-    for filename in files:
-        full_path = os.path.join(root, filename)
-        print(full_path)
-'''

@@ -1,24 +1,28 @@
-from flask import Flask, render_template, redirect, url_for
-import requests
+from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-API_URL = "http://localhost:5000/metrics"
+metrics_storage = []
+MAX_METRICS = 100
 
 
-@app.route("/", methods=["GET"])
-def index():
-    try:
-        response = requests.get(API_URL, timeout=5)
-        metrics = response.json()
-        latest = metrics[-1] if metrics else None
-    except requests.exceptions.RequestException as e:
-        # If API is down or unreachable
-        print(f"Error fetching metrics: {e}")
-        latest = None
+@app.route("/metrics", methods=["POST"])
+def receive_metrics():
 
-    return render_template('index.html', metrics=latest)
+    data = request.get_json()
+    metrics_storage.append(data)
+
+    if len(metrics_storage) > MAX_METRICS:
+        metrics_storage.pop(0)
+
+    return jsonify({"status": "received"}), 200
+
+
+@app.route("/metrics", methods=["GET"])
+def get_metrics():
+
+    return jsonify(metrics_storage)
 
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5050)
+    app.run(host='0.0.0.0', port=5000)
