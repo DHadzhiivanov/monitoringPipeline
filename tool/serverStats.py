@@ -35,7 +35,7 @@ def collect_metrics():
     else:
         hostname = os.uname().nodename
 
-    timestamp = datetime.now(timezone.utc).strftime("%Y/%m/%d, %H:%M:%S")
+    timestamp = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
     cpu_percent = psutil.cpu_percent()
     ram = psutil.virtual_memory()
     disk_path = 'C:\\' if os.name == 'nt' else '/'
